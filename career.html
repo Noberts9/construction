@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers - ConstructCo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{--primary:#0d6efd;--dark:#0b1a2b}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.5;color:#222}
+    .breadcrumb-section{background:#f8f9fa;padding:.75rem 0}
+    .hero{background:linear-gradient(90deg, rgba(13,110,253,.95), rgba(13,110,253,.85)), url('https://thumbs.dreamstime.com/b/career-success-business-neon-concept-self-illumination-background-d-illustration-384484990.jpg') center/cover no-repeat;color:#fff;padding:3.5rem 0}
+    .hero .lead{opacity:.95}
+    /* Job cards */
+    .jobs-grid .card{transition:transform .18s, box-shadow .18s}
+    .jobs-grid .card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    /* Job positions visual */
+    .positions-grid img{width:100%;height:160px;object-fit:cover;border-radius:.375rem}
+    /* Job of the week underline */
+    .section-title{font-weight:600;margin-bottom:1rem}
+    .underline{border-bottom:3px solid var(--primary);display:inline-block;padding-bottom:.25rem}
+    /* Partners grayscale effect */
+    .partners .partner-img{filter:grayscale(100%) contrast(.9);transition:filter .25s, transform .25s}
+    .partners .partner-img:hover{filter:none;transform:translateY(-4px)}
+    /* Blog carousel */
+    .blog-wrapper{position:relative}
+    .blog-container{display:flex;gap:1rem;overflow:hidden;scroll-behavior:smooth}
+    .blog-card{min-width:300px;flex:0 0 300px}
+    .blog-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(0,0,0,.08);cursor:pointer}
+    .blog-nav.left{left:-20px}
+    .blog-nav.right{right:-20px}
+    /* Back to Top */
+#backToTop {
+  position: fixed;
+  bottom: 80px; /* push it above chatbot */
+  right: 20px;
+  display: none;
+  background: #ffd900;
+  color: #fff;
+  border: none;
+  padding: 10px 5px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#backToTop:hover {
+  background: #44ace9;
+}
+
+/* Chatbot container */
+#chatbot {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 300px;
+  max-height: 400px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1100;
+}
+#chatbot-header {
+  background: #f8c92d;
+  color: rgb(14, 14, 14);
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-weight: 600;
+}
+.chatbot-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #28a745;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(40, 167, 69, 0.7);
+}
+
+#chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+#chatbot-input {
+  width: 70%;
+  border: none;
+  padding: 8px;
+  border-top: 1px solid #ccc;
+}
+#chatbot-send {
+  width: 30%;
+  border: none;
+  background: #0b1bf5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#chatbot-send:hover {
+  background: #4500e6;
+}
+
+/* Chatbot toggle button */
+#chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #f8faf7;
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  font-size: 20px;
+  cursor: pointer;
+  color: rgb(10, 250, 238);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1200;
+}
+
+#chatbot-toggle:hover {
+  background: #e68900;
+}
+    /* Footer */
+    footer{background:#000000;color:#fff;padding:2.5rem 0; text-decoration: none;}
+    footer a{color:#e9f1ff}
+    .footer a:hover {
+      color: #f5e50b;
+    }
+    /* Responsive tweaks */
+    @media (max-width:767px){
+      .positions-grid img{height:120px}
+      .blog-card{min-width:260px;flex:0 0 260px}
+      .blog-nav.left{left:4px}
+      .blog-nav.right{right:4px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">🏗️ ConstructCo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <section class="breadcrumb-section">
+    <div class="container">
+      <small><a href="index.html">Home</a> &gt; <span class="text-muted">Careers</span></small>
+    </div>
+  </section>
+
+  <!-- HERO / BANNER -->
+  <header class="hero text-center">
+    <div class="container">
+      <h1 class="display-5">Join Our Team</h1>
+      <p class="lead">At ConstructCo, we are building more than buildings — we create careers with purpose and professional growth.</p>
+      <button class="btn btn-light mt-3" id="openApply">Apply Now</button>
+    </div>
+  </header>
+
+  <!-- Intro paragraphs & APPLY FORM (modal) -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2>About Our Openings</h2>
+          <p>ConstructCo is a leading company in the construction sector with residential and commercial projects. We value the safety, innovation and professional development of our team.</p>
+          <p>Our vacancies cover different areas: planning, design, execution and project management. We offer opportunities for both experienced professionals and ambitious recent graduates.</p>
+          <p>If you are looking to grow in a company that is committed to continuous training and a collaborative environment, check out our positions or apply directly.</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-3">
+            <h5 class="mb-3">Ready to apply?</h5>
+            <p class="small">Click on "Apply" to open the application form. Attach your CV in PDF or Word.</p>
+            <button class="btn btn-primary w-100" id="openApplyAlt">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER / SEARCH -->
+      <section class="mt-5">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input id="searchTitle" type="search" class="form-control" placeholder="Search by job title..">
+          </div>
+          <div class="col-md-3">
+            <select id="filterLocation" class="form-select">
+              <option value="">All Location</option>
+              <option>Nairobi</option>
+              <option>Mombasa</option>
+              <option>Kisumu</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <select id="filterOccupation" class="form-select">
+              <option value=""><Search>by occupation</Search></option>
+              <option>Survey</option>
+              <option>Planner</option>
+              <option>Architect</option>
+              <option>Engineer</option>
+              <option>Project Manager</option>
+              <option>Construction Manager</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOB POSITIONS OFFERED -->
+      <section class="mt-5">
+        <h3 class="section-title">Job Positions Offered</h3>
+        <div class="row positions-grid g-3">
+          <div class="col-6 col-md-4">
+            <img src="https://t4.ftcdn.net/jpg/02/13/43/95/360_F_213439590_34gLCkEMkN7YQNjetChF2AOeACHg0gCu.jpg" alt="Survey" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Survey</h6>
+          </div>
+          <div class="col-6 col-md-4">
+            <img src="https://media.istockphoto.com/id/1001996836/photo/team-engineer-drawing-graphic-planning.jpg?s=612x612&w=0&k=20&c=922FbKZboqitaZ3ha2yd3r8X7z_Mur3IR1L89eLY8jU=" alt="Planner" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Planner</h6>
+          </div>
+          <div class="col-6 col-md-4">
+            <img src="https://student-cms.prd.timeshighereducation.com/sites/default/files/styles/default/public/why-study-architecture_0.jpg?itok=cgMcrCfY" alt="Architect" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Architect</h6>
+          </div>
+          <div class="col-6 col-md-4">
+            <img src="https://media.istockphoto.com/id/1346124943/photo/architect-working-on-digital-tablet-at-construction-site.jpg?s=612x612&w=0&k=20&c=5QcuHtYjE7A8ldDe-JJ7uyElhHCzhtZD-2P850mHhok=" alt="Engineer" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Engineer</h6>
+          </div>
+          <div class="col-6 col-md-4">
+            <img src="https://img.forconstructionpros.com/files/base/acbm/fcp/image/2020/06/Construction_Project_Manager.5ef3cc401e7d5.5ef3cc4fd8828.5ef3cc742dad1.5ef3cca9baf6b.png?auto=format%2Ccompress&rect=0%2C64%2C1200%2C673&q=70" alt="Project Manager" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Project Manager</h6>
+          </div>
+          <div class="col-6 col-md-4">
+            <img src="https://www.training.com.au/wp-content/uploads/Construction-project-manager.jpeg" alt="Construction Manager" class="img-fluid rounded shadow-sm">
+            <h6 class="mt-2">Construction Manager</h6>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOB OF THE WEEK -->
+      <section class="mt-5">
+        <h4 class="section-title underline">Job of the Week</h4>
+        <div class="row g-3 mt-3 align-items-center">
+          <div class="col-md-6">
+            <div class="card p-3">
+              <h5>Interior Decor Specialist</h5>
+              <p class="mb-1 small text-muted">Location: Nairobi | Full-Time</p>
+              <p>We are looking for a creative interior decor specialist to collaborate with our design team to deliver client-ready interiors for residential projects.</p>
+              <button class="btn btn-outline-primary btn-sm" id="applyJobOfWeek">Apply</button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1000&q=60" alt="Interior" class="img-fluid rounded shadow-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- JOB LISTINGS -->
+      <section class="mt-5">
+        <h3 class="section-title">Job Positions Offered</h3>
+        <div class="row jobs-grid g-3" id="jobsList">
+          <!-- Example job card: data-title, data-location, data-occupation used for filtering -->
+          <div class="col-md-6 col-lg-4" data-title="Site Surveyor" data-location="Nairobi" data-occupation="Survey">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://ghhllc.com/wp-content/uploads/2019/06/Civil-Engineering-and-Architecture-1.jpg" alt="surveyor" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Site Surveyor</h6>
+                  <small class="text-muted">Nairobi — Survey</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Carry out site measurements, prepare reports and support the planning team.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Full-Time</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-title="Project Engineer" data-location="Mombasa" data-occupation="Engineer">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://www.projectmanager.com/wp-content/uploads/2021/06/210628_Blog_Feature_Construction.jpg" alt="engineer" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Project Engineer</h6>
+                  <small class="text-muted">Mombasa — Engineer</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Coordinate engineering tasks, ensure quality control and liaise with contractors.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Full-Time</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-title="Construction Manager" data-location="Kisumu" data-occupation="Construction Manager">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://thumbs.dreamstime.com/b/architect-showing-instructions-to-builder-building-construction-holding-blueprints-carrying-toolbox-385337745.jpg" alt="manager" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Construction Manager</h6>
+                  <small class="text-muted">Kisumu — Construction Manager</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Lead site teams, manage schedules and handle procurement coordination.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Full-Time</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-title="Architectural Designer" data-location="Nairobi" data-occupation="Architect">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://www.knowitall.org/sites/default/files/styles/series_collection/public/2021-08/architect-sm.jpg.webp?itok=jYd6tFoq" alt="architect" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Architectural Designer</h6>
+                  <small class="text-muted">Nairobi — Architect</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Design residential layouts and coordinate with engineering to produce construction-ready drawings.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Full-Time</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-title="Planner" data-location="Mombasa" data-occupation="Planner">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://img.freepik.com/premium-photo/engineers-architects-having-meeting-construction-site-analyzing-phase-building_308072-4181.jpg" alt="planner" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Planner</h6>
+                  <small class="text-muted">Mombasa — Planner</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Develop project schedules and help optimize resources across multiple sites.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Contract</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-title="Junior Site Engineer" data-location="Nairobi" data-occupation="Engineer">
+            <div class="card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://img.freepik.com/free-photo/three-women-working-as-architectors-constraction-making-decision-about-plan-building_1157-48459.jpg?semt=ais_hybrid&w=740&q=80" alt="junior" width="80" height="80" style="object-fit:cover;border-radius:.5rem">
+                <div>
+                  <h6 class="mb-1">Junior Site Engineer</h6>
+                  <small class="text-muted">Nairobi — Engineer</small>
+                </div>
+              </div>
+              <p class="mt-3 small">Support senior engineers with site inspections and reporting.</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">Internship</span>
+                <button class="btn btn-sm btn-primary apply-job">Apply</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PARTNERS / CLIENTS -->
+      <section class="mt-5 partners">
+        <h3 class="section-title">Partners & Clients</h3>
+        <div class="row g-3 align-items-center">
+          <div class="col-6 col-sm-4 col-md-2 text-center">
+            <img src="https://archistra.co.ke/wp-content/uploads/2023/11/logo-dark@2x.png" alt="client" class="partner-img img-fluid">
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 text-center">
+            <img src="https://shivconstruction.co.ke/wp-content/uploads/2021/02/shiv-construction-logo.jpg" alt="client" class="partner-img img-fluid">
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 text-center">
+            <img src="https://logoshop.co.ke/wp-content/uploads/2023/09/construction-company-logo-design.png" alt="client" class="partner-img img-fluid">
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 text-center">
+            <img src="https://www.kenyaengineer.co.ke/wp-content/uploads/2018/01/logo.jpg" alt="client" class="partner-img img-fluid">
+          </div>
+          <div class="col-6 col-sm-4 col-md-2 text-center">
+            <img src="https://designhubconsult.com/wp-content/uploads/2021/04/Dancom-Construction-Company-logo-Web.png" alt="client" class="partner-img img-fluid">
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA -->
+      <section class="mt-5 p-4 rounded" style="background-image: url('https://static.vecteezy.com/system/resources/previews/016/029/834/non_2x/we-are-hiring-poster-and-background-design-for-social-media-vector.jpg');">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+          <div>
+            <h5>We are hiring</h5>
+            <p class="mb-0">Join ConstructCo and take the next step in your career. Competitive pay, great benefits and continuous learning.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="openApplyBottom">Apply</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOGS -->
+      <section class="mt-5">
+        <h3 class="section-title">From Our Blog</h3>
+        <div class="blog-wrapper mt-3">
+          <div class="blog-nav left" id="blogLeft"><i class="fas fa-chevron-left"></i></div>
+          <div class="blog-nav right" id="blogRight"><i class="fas fa-chevron-right"></i></div>
+          <div class="blog-container" id="blogContainer">
+            <article class="blog-card card p-3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoOdjQAVBdOZOg_-aR-9JGtdioBsZuSkplMw&s" class="img-fluid rounded mb-2" alt="blog1">
+              <h6>Construction Tips 2025</h6>
+              <p class="small">Learn the latest techniques in sustainable building.</p>
+              <a href="https://www.indeed.com/career-advice/career-development/construction-management-tips" class="small">Learn more →</a>
+            </article>
+            <article class="blog-card card p-3">
+              <img src="https://images.squarespace-cdn.com/content/v1/54f4cf23e4b02841c1824db0/1629730981795-B4L09GT1OBR3J252WB4S/ways+your+construction+project+can+go+south.png" class="img-fluid rounded mb-2" alt="blog2">
+              <h6>Project Highlights</h6>
+              <p class="small">See our latest completed projects across Kenya.</p>
+              <a href="https://themcpgroup.com/blog/" class="small">Learn more →</a>
+            </article>
+            <article class="blog-card card p-3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUtjCjh101JuuZG9c4dma7EoIQ4S9ee4liPw&s" class="img-fluid rounded mb-2" alt="blog3">
+              <h6>Career Growth</h6>
+              <p class="small">Tips for advancing your career in construction.</p>
+              <a href="https://careeradvancementblog.com/" class="small">Learn more →</a>
+            </article>
+            <article class="blog-card card p-3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNBWMM9T9_501NwDm5T-6iFqSnbmQs6Ced2g&s" class="img-fluid rounded mb-2" alt="blog4">
+              <h6>Tools & Safety</h6>
+              <p class="small">How to keep your team safe on site.</p>
+              <a href="https://www.safetyresources.com/safety-blog/safety-tools-and-rules-the-basics-you-need-to-know" class="small">Learn more →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Chatbot -->
+<div id="chatbot">
+  <div id="chatbot-header">
+    <div class="chatbot-status">
+      <span class="status-dot"></span>
+      <span>ConstructCo Asst.</span>
+    </div>
+  </div>
+  <div id="chatbot-messages"></div>
+  <input type="text" id="chatbot-input" placeholder="How can I help...">
+  <button id="chatbot-send">Send</button>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle">💬</button>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>🏗️ ConstructCo</h5>
+          <p>"Building Dreams, One Brick at a Time"</p>
+          <p>📞 +254 700 000 000</p>
+          <p>📧 info@constructco.com</p>
+          <p>📍 Nairobi, Kenya</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Useful Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+            <ul class="list-unstyled">
+              <h5>Legals</h5>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+           </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="admin.html">Staff</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLY MODAL -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="applyForm" class="needs-validation" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="applyModalLabel">Job Application</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label">Full name</label>
+              <input name="name" required class="form-control">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Email</label>
+              <input name="email" type="email" required class="form-control">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Phone</label>
+              <input name="phone" type="tel" required class="form-control">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Position</label>
+              <input name="position" id="positionInput" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Upload CV (PDF, DOC, DOCX)</label>
+              <input name="cv" id="cvInput" type="file" accept=".pdf,.doc,.docx" required class="form-control">
+              <div id="cvName" class="form-text"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // Bootstrap modal reference
+      const applyModalEl = document.getElementById('applyModal');
+      const applyModal = new bootstrap.Modal(applyModalEl);
+
+      // Buttons that open the modal
+      document.getElementById('openApply')?.addEventListener('click',()=>{ document.getElementById('positionInput').value=''; applyModal.show(); });
+      document.getElementById('openApplyAlt')?.addEventListener('click',()=>{ document.getElementById('positionInput').value=''; applyModal.show(); });
+      document.getElementById('openApplyBottom')?.addEventListener('click',()=>{ document.getElementById('positionInput').value=''; applyModal.show(); });
+      document.getElementById('applyJobOfWeek')?.addEventListener('click',()=>{ document.getElementById('positionInput').value='Interior Decor Specialist'; applyModal.show(); });
+
+      // Apply buttons on job cards prefill the position
+      document.querySelectorAll('.apply-job').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const card = e.target.closest('[data-title]');
+          const title = card?.getAttribute('data-title') || '';
+          document.getElementById('positionInput').value = title;
+          applyModal.show();
+        });
+      });
+
+      // Show uploaded cv filename
+      const cvInput = document.getElementById('cvInput');
+      const cvName = document.getElementById('cvName');
+      cvInput?.addEventListener('change', (e)=>{
+        const f = e.target.files?.[0];
+        cvName.textContent = f ? `Selected: ${f.name}` : '';
+      });
+
+      // Simple client-side filtering of jobs
+      const searchTitle = document.getElementById('searchTitle');
+      const filterLocation = document.getElementById('filterLocation');
+      const filterOccupation = document.getElementById('filterOccupation');
+      const jobsList = document.getElementById('jobsList');
+
+      function filterJobs(){
+        const q = (searchTitle.value||'').toLowerCase().trim();
+        const loc = (filterLocation.value||'').toLowerCase().trim();
+        const occ = (filterOccupation.value||'').toLowerCase().trim();
+        Array.from(jobsList.children).forEach(cardCol=>{
+          const title = (cardCol.getAttribute('data-title')||'').toLowerCase();
+          const location = (cardCol.getAttribute('data-location')||'').toLowerCase();
+          const occupation = (cardCol.getAttribute('data-occupation')||'').toLowerCase();
+          const matches = (
+            (q === '' || title.includes(q)) &&
+            (loc === '' || location.includes(loc)) &&
+            (occ === '' || occupation.includes(occ))
+          );
+          cardCol.style.display = matches ? '' : 'none';
+        });
+      }
+
+      [searchTitle, filterLocation, filterOccupation].forEach(el=>el?.addEventListener('input', filterJobs));
+
+      // Blog carousel navigation (scroll by one card width)
+      const blogContainer = document.getElementById('blogContainer');
+      const blogLeft = document.getElementById('blogLeft');
+      const blogRight = document.getElementById('blogRight');
+      function blogScroll(distance){ blogContainer.scrollBy({left: distance, behavior:'smooth'}); }
+      blogLeft?.addEventListener('click', ()=>{ blogScroll(-300); });
+      blogRight?.addEventListener('click', ()=>{ blogScroll(300); });
+
+      // Form submit (example: prevent default and show success message)
+      const applyForm = document.getElementById('applyForm');
+      applyForm?.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        // Here you'd normally send the form with fetch() to your server
+        applyModal.hide();
+        alert('Application submitted.');
+        applyForm.reset();
+        cvName.textContent='';
+      });
+
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+  // Back to Top
+  const backToTop = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+      backToTop.style.display = "block";
+    } else {
+      backToTop.style.display = "none";
+    }
+  });
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Chatbot toggle
+  const chatbot = document.getElementById("chatbot");
+  const toggleBtn = document.getElementById("chatbot-toggle");
+  const sendBtn = document.getElementById("chatbot-send");
+  const input = document.getElementById("chatbot-input");
+  const messages = document.getElementById("chatbot-messages");
+
+  toggleBtn.addEventListener("click", () => {
+    chatbot.style.display = chatbot.style.display === "flex" ? "none" : "flex";
+  });
+
+  // Chatbot responses
+  const responses = {
+    "services": "We offer building, renovation, and design services.",
+    "contact": "You can reach us at +254 700 000 000 or info@constructco.com.",
+    "quote": "Click 'Get Quote' on the homepage and our team will assist you.",
+    "projects": "We have completed 500+ projects across Kenya.",
+    "default": "I'm here to help! Ask me about services, projects, or contact details."
+  };
+
+  function addMessage(sender, text) {
+    const msg = document.createElement("div");
+    msg.textContent = sender + ": " + text;
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  sendBtn.addEventListener("click", () => {
+    const question = input.value.toLowerCase().trim();
+    if (!question) return;
+
+    addMessage("You", question);
+
+    let reply = responses["default"];
+    for (let key in responses) {
+      if (question.includes(key)) {
+        reply = responses[key];
+        break;
+      }
+    }
+    setTimeout(() => addMessage("Bot", reply), 500);
+
+    input.value = "";
+  });
+});
+
+
+  </script>
+
+    <button id="backToTop">↑ Top</button>
+</body>
+</html>

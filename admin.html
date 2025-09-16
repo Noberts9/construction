@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construct Co. Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>Construct Co.</span>
+    </div>
+
+    <!-- Hamburger for small screens -->
+    <button id="menuToggle" class="hamburger">☰</button>
+
+    <div class="admin-panel">
+      <button class="admin-btn">Admin ▼</button>
+      <ul class="dropdown">
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#employees">Employees</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <!-- Clients Section -->
+    <section id="clients" class="section clients-bg">
+      <h2>Clients</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Service</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>John Doe</td>
+            <td>2025-09-05</td>
+            <td>Residential Construction</td>
+            <td>
+              <button class="approve">Approve</button>
+              <button class="deny">Deny</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Employees Section -->
+    <section id="employees" class="section employees-bg">
+      <h2>Employees Hired</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Start Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jane Smith</td>
+            <td>Site Engineer</td>
+            <td>2025-01-10</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-bg">
+      <h2>Ongoing Projects</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Status</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Office Complex</td>
+            <td>60% Completed</td>
+            <td>2025-12-30</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="section applications-bg">
+      <h2>Job Applications</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role Applied</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alex Turner</td>
+            <td>Contractor</td>
+            <td>2025-09-08</td>
+            <td>
+              <button class="accept">Accept</button>
+              <button class="deny">Deny</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="settings" class="section settings-bg">
+      <h2>Company Profile</h2>
+      <table>
+        <tr>
+          <td><strong>Company:</strong></td>
+          <td>Construct Co.</td>
+        </tr>
+        <tr>
+          <td><strong>Email:</strong></td>
+          <td>info@constructco.com</td>
+        </tr>
+      </table>
+      <button class="update-profile">Update Profile</button>
+    </section>
+
+  </main>
+
+  <!-- Logout Animation -->
+  <div id="logoutOverlay">
+    <div class="loader"></div>
+    <p>Redirecting...</p>
+  </div>
+
+  <script src="admin.js"></script>
+   <script>
+    const loggedIn = localStorage.getItem("isLoggedIn");
+    if (loggedIn !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

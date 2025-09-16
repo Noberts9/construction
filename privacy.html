@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Company</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">🏗️ ConstructCo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <section class="breadcrumb py-2 bg-light">
+    <div class="container">
+      <p><a href="index.html">Home</a> > Support > Privacy Policy</p>
+    </div>
+  </section>
+
+  <!-- Privacy Policy Content -->
+  <section class="py-5 container">
+    <h2 class="text-center mb-4">Privacy Policy</h2>
+    <p>
+      At ConstructCo, we value your privacy and are committed to protecting your personal information.
+      This policy outlines how we collect, use, and safeguard the information you provide to us.
+    </p>
+    <h5>1. Information We Collect</h5>
+    <p>
+      We may collect personal information such as your name, email address, phone number,
+      and project details when you contact us or request a service.
+    </p>
+    <h5>2. How We Use Your Information</h5>
+    <p>
+      Your information is used to provide services, respond to inquiries,
+      improve our offerings, and send important updates regarding your project.
+    </p>
+    <h5>3. Data Protection</h5>
+    <p>
+      We implement strict security measures to protect your information against unauthorized access,
+      alteration, or disclosure.
+    </p>
+    <h5>4. Sharing of Information</h5>
+    <p>
+      We do not sell or rent your personal information to third parties. Information may only be
+      shared with trusted partners who help us deliver our services.
+    </p>
+    <h5>5. Contact Us</h5>
+    <p>
+      If you have any questions about this Privacy Policy, please contact us at:
+      <strong>info@constructco.com</strong>.
+    </p>
+  </section>
+
+<!-- Chatbot -->
+<div id="chatbot">
+  <div id="chatbot-header">
+    <div class="chatbot-status">
+      <span class="status-dot"></span>
+      <span>ConstructCo Asst.</span>
+    </div>
+  </div>
+  <div id="chatbot-messages"></div>
+  <input type="text" id="chatbot-input" placeholder="How can I help...">
+  <button id="chatbot-send">Send</button>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle">💬</button>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>🏗️ ConstructCo</h5>
+          <p>"Building Dreams, One Brick at a Time"</p>
+          <p>📞 +254 700 000 000</p>
+          <p>📧 info@constructco.com</p>
+          <p>📍 Nairobi, Kenya</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Useful Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+            <ul class="list-unstyled">
+              <h5>Legals</h5>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+           </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <!-- Counter JS -->
+  <script>
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200; 
+
+    counters.forEach(counter => {
+      const animate = () => {
+        const value = +counter.getAttribute('data-target');
+        const data = +counter.innerText;
+
+        const increment = value / speed;
+
+        if (data < value) {
+          counter.innerText = Math.ceil(data + increment);
+          setTimeout(animate, 10);
+        } else {
+          counter.innerText = value + '+';
+        }
+      };
+      animate();
+    });
+  </script>
+   <!-- Back to Top -->
+  <button id="backToTop">↑ Top</button>
+</body>
+</html>

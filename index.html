@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Company</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">🏗️ ConstructCo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="banner">
+    <h1>Building the Future, Restoring the Past</h1>
+    <p>Reliable Construction Services You Can Trust</p>
+    <div class="mt-4">
+      <button class="btn btn-warning btn-lg me-3" data-bs-toggle="modal" data-bs-target="#bookModal">Book</button>
+      <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote</button>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="about" class="py-5 text-center">
+    <div class="container">
+      <h2>Who We Are</h2>
+      <p class="lead">We are a leading construction company with decades of experience building modern, durable, and sustainable projects worldwide.</p>
+      <h4 class="mt-3"><em>"Crafting Your Dreams Into Reality"</em></h4>
+    </div>
+  </section>
+
+ <!-- Why Choose Us Section -->
+<section class="py-5 bg-light" id="why-choose-us">
+  <div class="container">
+    <h2 class="text-center mb-4">Why Choose Us</h2>
+    <div class="row g-4">
+      
+      <!-- Tile 1 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-hard-hat fa-3x mb-3 text-warning"></i>
+          <h5>Expert Team</h5>
+          <p>Our team of professionals delivers top-notch construction solutions.</p>
+        </div>
+      </div>
+
+      <!-- Tile 2 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-building fa-3x mb-3 text-warning"></i>
+          <h5>Quality Projects</h5>
+          <p>We pride ourselves in completing projects with unmatched quality.</p>
+        </div>
+      </div>
+
+      <!-- Tile 3 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-clock fa-3x mb-3 text-warning"></i>
+          <h5>On Time Delivery</h5>
+          <p>Always meeting deadlines without compromising on standards.</p>
+        </div>
+      </div>
+
+      <!-- Tile 4 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-users fa-3x mb-3 text-warning"></i>
+          <h5>Happy Clients</h5>
+          <p>We ensure 100% client satisfaction in every project we undertake.</p>
+        </div>
+      </div>
+
+      <!-- Tile 5 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-award fa-3x mb-3 text-warning"></i>
+          <h5>Award Winning</h5>
+          <p>Recognized globally for excellence in construction solutions.</p>
+        </div>
+      </div>
+
+      <!-- Tile 6 -->
+      <div class="col-md-4">
+        <div class="tile shadow slide-in">
+          <i class="fas fa-shield-alt fa-3x mb-3 text-warning"></i>
+          <h5>Trusted & Reliable</h5>
+          <p>We build trust with transparency, integrity, and results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Counters -->
+  <section class="py-5 text-center">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="counter" data-target="25">0</div>
+          <p>Years of Experience</p>
+        </div>
+        <div class="col-md-3">
+          <div class="counter" data-target="500">0</div>
+          <p>Happy Clients</p>
+        </div>
+        <div class="col-md-3">
+          <div class="counter" data-target="300">0</div>
+          <p>Completed Projects</p>
+        </div>
+        <div class="col-md-3">
+          <div class="counter" data-target="15">0</div>
+          <p>Global Awards</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Banner -->
+<section class="cta-banner text-center text-white d-flex align-items-center justify-content-center">
+  <div class="overlay"></div>
+  <div class="cta-content">
+    <h2 class="mb-3">Ready to Start Your Project?</h2>
+    <p class="mb-4">Let’s build something great together.</p>
+    <button class="btn btn-outline-light btn-lg" data-bs-toggle="modal" data-bs-target="#quoteModal">Get Quote</button>
+  </div>
+</section>
+
+<!-- Chatbot -->
+<div id="chatbot">
+  <div id="chatbot-header">
+    <div class="chatbot-status">
+      <span class="status-dot"></span>
+      <span>ConstructCo Asst.</span>
+    </div>
+  </div>
+  <div id="chatbot-messages"></div>
+  <input type="text" id="chatbot-input" placeholder="How can I help...">
+  <button id="chatbot-send">Send</button>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle">💬</button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>🏗️ ConstructCo</h5>
+          <p>"Building Dreams, One Brick at a Time"</p>
+          <p>📞 +254 700 000 000</p>
+          <p>📧 info@constructco.com</p>
+          <p>📍 Nairobi, Kenya</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Useful Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+            <ul class="list-unstyled">
+              <h5>Legals</h5>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+           </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Company</h5>
+          <ul class="list-unstyled">
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<!-- Book Service Modal -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Book a Service</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="bookForm">
+          <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="tel" class="form-control" id="phone" required>
+          </div>
+          <div class="mb-3">
+            <label for="service" class="form-label">Service Needed</label>
+            <select id="service" class="form-select" required>
+              <option>Repairs & Maintenance</option>
+              <option>House Construction</option>
+              <option>Interior Design</option>
+              <option>Commercial Construction</option>
+              <option>Renovation</option>
+              <option>Architectural Planning</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="date" class="form-label">Preferred Date</label>
+            <input type="date" class="form-control" id="date" required>
+          </div>
+          <button type="submit" class="btn btn-warning w-100">Submit Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quote Modal -->
+<div class="modal fade" id="quoteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Service Quotes</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>Service</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Architectural Planning</td><td>Ksh.40000+</td></tr>
+            <tr><td>Renovation</td><td>Ksh.500,000+</td></tr>
+            <tr><td>Interior Design</td><td>Ksh.100000+</td></tr>
+            <tr><td>House Construction</td><td>Ksh.400000+</td></tr>
+            <tr><td>Repairs & Maintenance</td><td>Ksh200000+</td></tr>
+            <tr><td>Commerial Construction</td><td>Ksh.1000000+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <!-- Counter JS -->
+  <script>
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200; 
+
+    counters.forEach(counter => {
+      const animate = () => {
+        const value = +counter.getAttribute('data-target');
+        const data = +counter.innerText;
+
+        const increment = value / speed;
+
+        if (data < value) {
+          counter.innerText = Math.ceil(data + increment);
+          setTimeout(animate, 10);
+        } else {
+          counter.innerText = value + '+';
+        }
+      };
+      animate();
+    });
+  </script>
+   <!-- Back to Top -->
+  <button id="backToTop">↑ Top</button>
+</body>
+</html>
